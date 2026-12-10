@@ -3,176 +3,425 @@
   "type": "device",
   "name": "Element Call",
   "description": {
-    "en": "Ouvrir un appel vidéo depuis la sonnette",
-    "fr": "Intégration Element Call / Jitsi (interphone vidéo) pour Gladys Assistant.",
-    "de": "Element Call / Jitsi (interphone vidéo)-Integration für Gladys Assistant.",
-    "es": "Integración de Element Call / Jitsi (interphone vidéo) para Gladys Assistant."
+    "en": "Open a video call from your doorbell (Jitsi or Element Call)",
+    "fr": "Ouvrez un appel vidéo depuis la sonnette (Jitsi ou Element Call)",
+    "de": "Videoanruf von der Türklingel öffnen (Jitsi oder Element Call)",
+    "es": "Abre una videollamada desde el timbre (Jitsi o Element Call)"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-element-call-jitsi-interphone-video:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-element-call-jitsi-interphone-video/main/cover.png",
   "categories": ["security", "notifications"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "The integration builds a private video call link when the doorbell rings. Self-host Jitsi Meet or Element Call on your network for a fully local setup.",
+        "fr": "L'intégration crée un lien d'appel vidéo privé quand la sonnette sonne. Hébergez Jitsi Meet ou Element Call chez vous pour rester en local.",
+        "de": "Die Integration erstellt einen privaten Videolink, wenn es klingelt. Hosten Sie Jitsi Meet oder Element Call im eigenen Netz für eine lokale Lösung.",
+        "es": "La integración crea un enlace privado de videollamada cuando suena el timbre. Aloje Jitsi Meet o Element Call en su red para un uso local."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://jitsi.github.io/handbook/docs/devops-guide/",
+          "label": {
+            "en": "Self-host Jitsi Meet",
+            "fr": "Héberger Jitsi Meet",
+            "de": "Jitsi Meet selbst hosten",
+            "es": "Alojar Jitsi Meet"
+          }
+        },
+        {
+          "url": "https://github.com/element-hq/element-call",
+          "label": {
+            "en": "Element Call project",
+            "fr": "Projet Element Call",
+            "de": "Element-Call-Projekt",
+            "es": "Proyecto Element Call"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
+      "key": "provider",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
+      "label": {
+        "en": "Video service",
+        "fr": "Service vidéo",
+        "de": "Videodienst",
+        "es": "Servicio de vídeo"
+      },
+      "description": {
+        "en": "Service used by default to open the call.",
+        "fr": "Service utilisé par défaut pour ouvrir l'appel.",
+        "de": "Standarddienst zum Öffnen des Anrufs.",
+        "es": "Servicio usado por defecto para abrir la llamada."
+      },
+      "required": true,
+      "default": "jitsi",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "jitsi",
+          "label": {
+            "en": "Jitsi Meet",
+            "fr": "Jitsi Meet",
+            "de": "Jitsi Meet",
+            "es": "Jitsi Meet"
+          }
+        },
+        {
+          "value": "element_call",
+          "label": {
+            "en": "Element Call",
+            "fr": "Element Call",
+            "de": "Element Call",
+            "es": "Element Call"
+          }
+        }
       ]
     },
     {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "key": "jitsi_url",
+      "type": "string",
+      "label": {
+        "en": "Jitsi Meet server",
+        "fr": "Serveur Jitsi Meet",
+        "de": "Jitsi-Meet-Server",
+        "es": "Servidor Jitsi Meet"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "Address of your Jitsi Meet server.",
+        "fr": "Adresse de votre serveur Jitsi Meet.",
+        "de": "Adresse Ihres Jitsi-Meet-Servers.",
+        "es": "Dirección de su servidor Jitsi Meet."
+      },
+      "placeholder": {
+        "en": "e.g. https://jitsi.home.lan",
+        "fr": "ex. https://jitsi.maison.lan",
+        "de": "z. B. https://jitsi.home.lan",
+        "es": "p. ej. https://jitsi.casa.lan"
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": "https://meet.jit.si"
+    },
+    {
+      "key": "element_call_url",
+      "type": "string",
+      "label": {
+        "en": "Element Call server",
+        "fr": "Serveur Element Call",
+        "de": "Element-Call-Server",
+        "es": "Servidor Element Call"
+      },
+      "description": {
+        "en": "Address of your Element Call server.",
+        "fr": "Adresse de votre serveur Element Call.",
+        "de": "Adresse Ihres Element-Call-Servers.",
+        "es": "Dirección de su servidor Element Call."
+      },
+      "placeholder": {
+        "en": "e.g. https://call.home.lan",
+        "fr": "ex. https://call.maison.lan",
+        "de": "z. B. https://call.home.lan",
+        "es": "p. ej. https://call.casa.lan"
+      },
+      "required": false,
+      "default": "https://call.element.io"
+    },
+    {
+      "key": "room_prefix",
+      "type": "string",
+      "label": {
+        "en": "Room name prefix",
+        "fr": "Préfixe du nom de salle",
+        "de": "Präfix des Raumnamens",
+        "es": "Prefijo del nombre de sala"
+      },
+      "description": {
+        "en": "Start of every room name; a random suffix keeps the link private.",
+        "fr": "Début de chaque nom de salle ; un suffixe aléatoire garde le lien privé.",
+        "de": "Anfang jedes Raumnamens; ein Zufallssuffix hält den Link privat.",
+        "es": "Inicio de cada nombre de sala; un sufijo aleatorio mantiene el enlace privado."
+      },
+      "required": false,
+      "default": "gladys-intercom"
+    },
+    {
+      "key": "display_name",
+      "type": "string",
+      "label": {
+        "en": "Display name",
+        "fr": "Nom affiché",
+        "de": "Anzeigename",
+        "es": "Nombre mostrado"
+      },
+      "description": {
+        "en": "Name shown for the doorbell in the call.",
+        "fr": "Nom affiché pour la sonnette dans l'appel.",
+        "de": "Name der Türklingel im Anruf.",
+        "es": "Nombre que muestra el timbre en la llamada."
+      },
+      "required": false,
+      "default": "Gladys"
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_call",
+      "label": {
+        "en": "Generate a test link",
+        "fr": "Générer un lien de test",
+        "de": "Testlink erzeugen",
+        "es": "Generar un enlace de prueba"
+      },
+      "timeout_seconds": 15
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "call_started",
+      "label": {
+        "en": "Video call started",
+        "fr": "Appel vidéo lancé",
+        "de": "Videoanruf gestartet",
+        "es": "Videollamada iniciada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A person opened a call from the intercom switch or the widget.",
+        "fr": "Une personne a ouvert un appel depuis l'interrupteur ou le widget.",
+        "de": "Eine Person hat einen Anruf über den Schalter oder das Widget geöffnet.",
+        "es": "Una persona abrió una llamada desde el interruptor o el widget."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Intercom",
+            "fr": "Interphone",
+            "de": "Gegensprechanlage",
+            "es": "Interfono"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "provider",
+          "type": "select",
+          "label": {
+            "en": "Video service",
+            "fr": "Service vidéo",
+            "de": "Videodienst",
+            "es": "Servicio de vídeo"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "jitsi",
+              "label": {
+                "en": "Jitsi Meet",
+                "fr": "Jitsi Meet",
+                "de": "Jitsi Meet",
+                "es": "Jitsi Meet"
+              }
+            },
+            {
+              "value": "element_call",
+              "label": {
+                "en": "Element Call",
+                "fr": "Element Call",
+                "de": "Element Call",
+                "es": "Element Call"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "url",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Call link",
+            "fr": "Lien de l'appel",
+            "de": "Anruflink",
+            "es": "Enlace de la llamada"
+          }
+        },
+        {
+          "key": "room",
+          "type": "string",
+          "label": {
+            "en": "Room name",
+            "fr": "Nom de la salle",
+            "de": "Raumname",
+            "es": "Nombre de la sala"
+          }
+        },
+        {
+          "key": "provider",
+          "type": "string",
+          "label": {
+            "en": "Video service",
+            "fr": "Service vidéo",
+            "de": "Videodienst",
+            "es": "Servicio de vídeo"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "start_call",
+      "label": {
+        "en": "Start a video call",
+        "fr": "Lancer un appel vidéo",
+        "de": "Videoanruf starten",
+        "es": "Iniciar videollamada"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Create a private call room and return its link, to send to phones.",
+        "fr": "Crée une salle d'appel privée et renvoie son lien, à envoyer aux téléphones.",
+        "de": "Erstellt einen privaten Anrufraum und liefert den Link zum Versenden.",
+        "es": "Crea una sala privada y devuelve su enlace para enviarlo a los móviles."
       },
       "timeout_seconds": 15,
       "fields": [
         {
-          "key": "device",
+          "key": "provider",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "label": {
+            "en": "Video service",
+            "fr": "Service vidéo",
+            "de": "Videodienst",
+            "es": "Servicio de vídeo"
+          },
+          "required": false,
+          "options": [
+            {
+              "value": "jitsi",
+              "label": {
+                "en": "Jitsi Meet",
+                "fr": "Jitsi Meet",
+                "de": "Jitsi Meet",
+                "es": "Jitsi Meet"
+              }
+            },
+            {
+              "value": "element_call",
+              "label": {
+                "en": "Element Call",
+                "fr": "Element Call",
+                "de": "Element Call",
+                "es": "Element Call"
+              }
+            }
+          ]
+        },
+        {
+          "key": "room",
+          "type": "string",
+          "label": {
+            "en": "Room label",
+            "fr": "Nom de la salle",
+            "de": "Raumbezeichnung",
+            "es": "Etiqueta de la sala"
+          },
+          "description": {
+            "en": "Optional, e.g. front-door. A random suffix is always added.",
+            "fr": "Facultatif, ex. portail. Un suffixe aléatoire est toujours ajouté.",
+            "de": "Optional, z. B. haustuer. Ein Zufallssuffix wird immer angehängt.",
+            "es": "Opcional, p. ej. portal. Siempre se añade un sufijo aleatorio."
+          },
+          "required": false
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "url",
+          "type": "string",
+          "label": {
+            "en": "Call link",
+            "fr": "Lien de l'appel",
+            "de": "Anruflink",
+            "es": "Enlace de la llamada"
+          }
+        },
+        {
+          "key": "room",
+          "type": "string",
+          "label": {
+            "en": "Room name",
+            "fr": "Nom de la salle",
+            "de": "Raumname",
+            "es": "Nombre de la sala"
+          }
+        },
+        {
+          "key": "provider",
+          "type": "string",
+          "label": {
+            "en": "Video service",
+            "fr": "Service vidéo",
+            "de": "Videodienst",
+            "es": "Servicio de vídeo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "end_call",
+      "label": {
+        "en": "End the video call",
+        "fr": "Terminer l'appel vidéo",
+        "de": "Videoanruf beenden",
+        "es": "Terminar la videollamada"
+      },
+      "description": {
+        "en": "Forget the current call link and reset the intercom.",
+        "fr": "Oublie le lien de l'appel en cours et remet l'interphone à zéro.",
+        "de": "Vergisst den aktuellen Anruflink und setzt die Gegensprechanlage zurück.",
+        "es": "Olvida el enlace de la llamada actual y reinicia el interfono."
+      },
+      "timeout_seconds": 15,
+      "outputs": [
+        {
+          "key": "ended",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "A call was ended",
+            "fr": "Un appel a été terminé",
+            "de": "Ein Anruf wurde beendet",
+            "es": "Se terminó una llamada"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "intercom",
+      "label": {
+        "en": "Video intercom",
+        "fr": "Interphone vidéo",
+        "de": "Video-Gegensprechanlage",
+        "es": "Videoportero"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Call state and link, with start and end buttons.",
+        "fr": "État et lien de l'appel, avec boutons pour lancer et terminer.",
+        "de": "Anrufstatus und Link, mit Schaltflächen zum Starten und Beenden.",
+        "es": "Estado y enlace de la llamada, con botones para iniciar y terminar."
+      },
+      "icon": "video",
       "action_timeout_seconds": 15
     }
   ]

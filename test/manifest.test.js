@@ -30,7 +30,7 @@ const allFields = [
 ];
 
 // Actions registered outside the blueprints (see index.js).
-const REGISTRY_LEVEL_ACTIONS = ['identify'];
+const REGISTRY_LEVEL_ACTIONS = [];
 
 // Manifest fields older Gladys releases reject as unknown, with the first
 // release accepting them. The store validator refuses a manifest whose
@@ -82,7 +82,7 @@ test('declaring catalog categories requires Gladys >= 4.86.0', () => {
 
 test('declaring scene triggers, scene actions or widgets requires Gladys >= 5.1.0', () => {
   const declared = CAPABILITY_FIELDS.filter((field) => manifest[field] !== undefined);
-  assert.ok(declared.length > 0, 'the template demonstrates the capability fields');
+  assert.ok(declared.length > 0, 'the integration declares capability fields');
   assert.ok(
     isAtLeast(minGladysVersion(), CAPABILITY_MIN_GLADYS_VERSION),
     `${declared.join(', ')} requires gladys_version >= 5.1.0, got "${manifest.gladys_version}"`,
@@ -179,6 +179,29 @@ test('the manifest version is the package version, and the image is tagged with 
     manifest.docker_image.endsWith(`:${manifest.version}`),
     `docker_image must be tagged :${manifest.version}, got "${manifest.docker_image}"`,
   );
+});
+
+test('every manifest text is translated in en, fr, de and es', () => {
+  const missing = [];
+  const walk = (node, path) => {
+    if (Array.isArray(node)) {
+      node.forEach((item, i) => walk(item, `${path}[${i}]`));
+    } else if (node && typeof node === 'object') {
+      if ('en' in node) {
+        for (const lang of ['fr', 'de', 'es']) {
+          if (!node[lang]) missing.push(`${path}.${lang}`);
+        }
+      } else {
+        for (const [key, value] of Object.entries(node)) walk(value, `${path}.${key}`);
+      }
+    }
+  };
+  walk(manifest, 'manifest');
+  assert.deepEqual(missing, []);
+});
+
+test('the manifest is local only: the integration makes no cloud call', () => {
+  assert.deepEqual(manifest.transports, ['local']);
 });
 
 test('the catalog description holds 10 to 100 characters per language', () => {

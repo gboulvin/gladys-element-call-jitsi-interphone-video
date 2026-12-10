@@ -13,5 +13,14 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Element Call integration, created from the Gladys JavaScript template.
+- Video intercom device: a switch opens or ends a call, a text feature holds the link of the current call.
+- Private Jitsi Meet or Element Call room links (random suffix), on a self-hosted or public server.
+- Scene trigger `call_started`, scene actions `start_call` and `end_call`, dashboard widget `intercom`.
+- Descriptions and manifest texts in English, French, German and Spanish; documentation in the four languages.
+- Cover image drawn for the integration.
+
+### Removed
+
+- The template demo devices, weather provider and their demo trigger, action and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-element-call-jitsi-interphone-video/commits/main
