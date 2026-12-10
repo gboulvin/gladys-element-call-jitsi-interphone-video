@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0dbd8b"/>
+      <stop offset="1" stop-color="#0b5fa5"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- doorbell -->
+  <rect x="120" y="110" width="170" height="250" rx="26" fill="#ffffff" opacity="0.95"/>
+  <circle cx="205" cy="180" r="30" fill="#0b5fa5"/>
+  <circle cx="205" cy="180" r="12" fill="#ffffff"/>
+  <circle cx="205" cy="290" r="26" fill="#0dbd8b"/>
+  <path d="M205 276 a14 14 0 0 1 14 14 h-6 a8 8 0 0 0 -8 -8z M205 262 a28 28 0 0 1 28 28 h-6 a22 22 0 0 0 -22 -22z" fill="#ffffff"/>
+  <!-- video call bubble -->
+  <rect x="380" y="150" width="270" height="170" rx="24" fill="#ffffff"/>
+  <rect x="400" y="170" width="150" height="130" rx="14" fill="#0b5fa5"/>
+  <path d="M560 215 L630 180 V290 L560 255z" fill="#0dbd8b"/>
+  <circle cx="475" cy="215" r="22" fill="#ffffff"/>
+  <path d="M435 285 a40 34 0 0 1 80 0z" fill="#ffffff"/>
+  <path d="M300 235 H370" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18"/>
+  <text x="400" y="448" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="84" font-weight="700" fill="#ffffff">Element Call</text>
+  <text x="400" y="492" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#ffffff" opacity="0.9">Jitsi · video intercom</text>
+</svg>
